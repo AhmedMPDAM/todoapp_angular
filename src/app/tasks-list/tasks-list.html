@@ -1,28 +1,40 @@
 <h1>Liste des tâches</h1>
-<button class="btn btn-primary" (click)="setAction('add')">Ajouter une tâche</button>
-@if(action === "add"){
-<app-tasks-add></app-tasks-add>
+<button class="btn btn-primary mb-3" (click)="setAction('add')">Ajouter une tâche</button>
+
+@if (action === 'add') {
+  <app-tasks-add (addComplete)="closeAction()"></app-tasks-add>
 }
+@if (action === 'edit' && selectedTask) {
+  <app-tasks-edit [task]="selectedTask" (editComplete)="closeAction()"></app-tasks-edit>
+}
+@if (action === 'delete' && selectedTask) {
+  <app-tasks-delete [task]="selectedTask" (deleteComplete)="closeAction()"></app-tasks-delete>
+}
+
 <table class="table">
   <thead>
     <tr>
-      <th scope="col">#</th>
-      <th scope="col">Tâche</th>
-      <th scope="col">Etat</th>
-      <th scope="col">Actions</th>
+      <th>#</th>
+      <th>Tâche</th>
+      <th>État</th>
+      <th>Actions</th>
     </tr>
   </thead>
   <tbody>
     @for (task of tasks; track task.id) {
-    <tr>
-      <th scope="row">{{task.id}}</th>
-      <td>{{task.taskName}}</td>
-      <td>{{task.taskStatus}}</td>
-      <td>
-        <button class="btn btn-success">Editer</button>
-        <button class="btn btn-danger">Supprimer</button>
-      </td>
-    </tr>
+      <tr>
+        <td>{{ task.id }}</td>
+        <td>{{ task.taskName }}</td>
+        <td>{{ task.taskStatus }}</td>
+        <td>
+          <button class="btn btn-success me-2" (click)="setSelectedTask(task); setAction('edit')">Éditer</button>
+          <button class="btn btn-danger" (click)="setSelectedTask(task); setAction('delete')">Supprimer</button>
+        </td>
+      </tr>
+    } @empty {
+      <tr>
+        <td colspan="4" class="text-center">Aucune tâche disponible</td>
+      </tr>
     }
   </tbody>
 </table>

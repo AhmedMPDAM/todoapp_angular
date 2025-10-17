@@ -1,0 +1,6 @@
+<div class="delete-confirmation">
+  <h3>Delete Task</h3>
+  <p>Are you sure you want to delete the task "{{ task.taskName }}"?</p>
+  <button class="btn btn-danger" (click)="confirmDelete()">Delete</button>
+  <button class="btn btn-secondary" (click)="deleteComplete.emit()">Cancel</button>
+</div>

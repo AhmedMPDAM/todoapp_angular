@@ -1,9 +1,10 @@
 import { Component, signal } from '@angular/core';
 import { TasksList } from "./tasks-list/tasks-list";
+import { FormsModule } from '@angular/forms';
 
 @Component({
   selector: 'app-root',
-  imports: [TasksList],
+  imports: [TasksList, FormsModule],
   templateUrl: './app.html',
   styleUrl: './app.css'
 })
