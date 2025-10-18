@@ -1,8 +1,32 @@
 <form>
   <div class="mb-3">
-    <label for="editTaskName" class="form-label">Modifier la tâche</label>
-    <input type="text" class="form-control" id="editTaskName" [(ngModel)]="editedName" name="editTaskName">
+    <label for="editTaskName" class="form-label">Modify Task</label>
+    <input
+      type="text"
+      class="form-control"
+      id="editTaskName"
+      [(ngModel)]="editedName"
+      name="editTaskName"
+    />
   </div>
-  <button type="button" class="btn btn-primary" (click)="saveEdit()">Sauvegarder</button>
-  <button type="button" class="btn btn-secondary" (click)="cancelEdit()">Annuler</button>
+
+  <div class="mb-3">
+    <label for="editTaskStatus" class="form-label">Statut</label>
+    <select
+      class="form-select"
+      id="editTaskStatus"
+      [(ngModel)]="editedStatus"
+      name="editTaskStatus"
+    >
+      <option value="Pending">Pending</option>
+      <option value="Done">Done</option>
+    </select>
+  </div>
+
+  <button type="button" class="btn btn-primary" (click)="saveEdit()">
+    Save
+  </button>
+  <button type="button" class="btn btn-secondary" (click)="cancelEdit()">
+    Cancel
+  </button>
 </form>

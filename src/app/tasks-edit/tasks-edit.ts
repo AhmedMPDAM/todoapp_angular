@@ -5,20 +5,23 @@ import { FormsModule } from '@angular/forms';
 
 @Component({
   selector: 'app-tasks-edit',
-  standalone: true,  
+  standalone: true,
   imports: [FormsModule],
   templateUrl: './tasks-edit.html',
-  styleUrl: './tasks-edit.css'
+  styleUrls: ['./tasks-edit.css']
 })
 export class TasksEdit implements OnInit {
-  @Input() task!: Task;  
-  @Output() editComplete = new EventEmitter<void>(); 
-  editedName: string = '';  
+  @Input() task!: Task;
+  @Output() editComplete = new EventEmitter<void>();
+
+  editedName: string = '';
+  editedStatus: string = '';
 
   constructor(private taskService: TaskService) {}
 
   ngOnInit(): void {
-    this.editedName = this.task.taskName;   
+    this.editedName = this.task.taskName;
+    this.editedStatus = this.task.taskStatus;
   }
 
   saveEdit(): void {
@@ -26,14 +29,14 @@ export class TasksEdit implements OnInit {
       const updatedTask = new Task(
         this.task.id,
         this.editedName,
-        this.task.taskStatus  
+        this.editedStatus
       );
       this.taskService.editTask(updatedTask);
-      this.editComplete.emit();  
+      this.editComplete.emit();
     }
   }
 
   cancelEdit(): void {
-    this.editComplete.emit();  
+    this.editComplete.emit();
   }
 }

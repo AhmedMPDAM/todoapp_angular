@@ -15,7 +15,7 @@ export class TasksAdd {
     const newTask = new Task(
       this.taskService.getNewId(),
       taskName,
-      "pending"
+      "Pending"
     );
     this.taskService.addTask(newTask);
   }

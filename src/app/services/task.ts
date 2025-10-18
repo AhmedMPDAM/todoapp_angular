@@ -7,9 +7,9 @@ import { Subject } from 'rxjs';
 })
 export class TaskService {
   private tasks: Task[] = [
-    new Task(1, 'Rappel Js', 'pending'),
-    new Task(2, 'Exercice Crud', 'pending'),
-    new Task(3, 'Rappel des fonctions de tableaux', 'pending')
+    new Task(1, 'Rappel Js', 'Pending'),
+    new Task(2, 'Exercice Crud', 'Pending'),
+    new Task(3, 'Rappel des fonctions de tableaux', 'Pending')
   ];
   tasksUpdated = new Subject<Task[]>();
 
